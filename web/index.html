@@ -6,10 +6,45 @@
   <meta name="description" content="Three-dimensional fictional Jupiter incident simulation">
   <title>Jupiter: The Last Orbit · WebGL</title>
   <link rel="stylesheet" href="style.css?v=39e8b9a24c00d7b8527aba07a619bc48848ec866">
-  <style>html,body{margin:0;min-height:100%;background:#050a10;color:#d8f4f6;font:14px system-ui,sans-serif}#boot{padding:2rem;letter-spacing:.12em}</style>
+  <style>html,body{margin:0;min-height:100%;background:#050a10;color:#d8f4f6;font:14px system-ui,sans-serif}#boot{padding:2rem;letter-spacing:.12em}#verified-prologue{margin-top:10px;padding:12px;background:#101c23;border:1px solid #345259;color:#d8f4f6}#verified-prologue h2{font-size:13px;letter-spacing:.12em;color:#7de5e8}#verified-prologue button{display:block;width:100%;margin:5px 0;padding:8px;text-align:left;background:#12252c;color:#d8f4f6;border:1px solid #3d7478;cursor:pointer}#verified-prologue #cue{min-height:48px;line-height:1.5;color:#d8f4f6}#verified-prologue small{color:#78c4c8}</style>
 </head>
 <body>
   <main id="boot">ODYSSEY 9 · THREE-DIMENSIONAL SIMULATION<br>Loading WebGL and visor systems…<noscript>JavaScript is required to play.</noscript></main>
   <script type="module" src="app.js?v=39e8b9a24c00d7b8527aba07a619bc48848ec866"></script>
+  <script>
+  (()=>{
+    const tracks=[
+      {title:'Day-212 station vlog',cues:[[0,'Hey everybody, Case here, day 212 on the way to Jupiter.'],[7,"And that's our flight engineer back there keeping us alive."],[14,'Flight to Jupiter is going real smooth right now.'],[19,"Well, because it's me."],[25,'That was science.'],[27,'Okay, okay, Case out.']]},
+      {title:'WFTV 9 news · May 22, 2011 · last video before the incident',cues:[[3,"Honestly, man, we're ready. Just want to get up there, do our job, and come right back."],[6,'Speak for yourself, I already packed snacks for the whole ride.'],[8,"Yo, we're going to Jupiter, bro! Nothing can stop us!"],[11,"Best crew ever, let's go!"],[12,'Yeah, as long as nobody loses the keys.']]},
+      {title:'Spacewalk / potato bit',cues:[[9,"So, that's Case out there on a spacewalk. Look at him."],[16,"And he's making sure our food is good so we can sustain ourselves long term."],[36,'Everything good in here?']]},
+      {title:'Matteo chilling',cues:[[0,'Matteo just chilling... moments before the 2011 Jupiter Incident.']]},
+      {title:'Case / Joe betrayal meme',cues:[[0,'This is my final goodbye.'],[1,'The ship only had capacity for one person.'],[5,'Joe betrayed me.'],[7,'I see the Keis coming.'],[9,'Why are you in such a hurry to kill me?'],[10,"I don't want to die."]]}
+    ];
+    let timer=null;
+    const time=s=>'00:'+String(s).padStart(2,'0');
+    function attach(){
+      const open=document.querySelector('#prologue'),rail=document.querySelector('#rail');
+      if(!open||!rail)return false;
+      let panel=document.querySelector('#verified-prologue');
+      if(!panel){
+        panel=document.createElement('section');panel.id='verified-prologue';panel.hidden=true;
+        panel.innerHTML='<h2>PRE-INCIDENT PROLOGUE · 5 SEPARATE TIMED CAPTION TRACKS</h2><p>Select a clip, then play its timestamped subtitles.</p><div id="track-buttons"></div><button id="play-track">PLAY SELECTED TRACK</button><small id="track-time">No track playing</small><p id="cue"></p>';
+        rail.insertBefore(panel,document.querySelector('#clipbox'));
+        const list=panel.querySelector('#track-buttons');
+        tracks.forEach((track,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' / '+track.title;b.onclick=()=>{panel.dataset.selected=String(i);panel.querySelector('#cue').textContent='Selected: '+track.title;panel.querySelector('#track-time').textContent='Ready · '+track.cues.length+' timed subtitle cues';};list.appendChild(b);});
+        panel.querySelector('#play-track').onclick=()=>{
+          if(timer)clearInterval(timer);let i=Number(panel.dataset.selected||0),track=tracks[i],start=Date.now();
+          panel.querySelector('#track-time').textContent='PLAYING · '+track.title;
+          const update=()=>{let elapsed=(Date.now()-start)/1000,j=-1;track.cues.forEach((c,n)=>{if(c[0]<=elapsed)j=n;});if(j>=0)panel.querySelector('#cue').textContent=time(track.cues[j][0])+' · '+track.cues[j][1];if(elapsed>track.cues[track.cues.length-1][0]+5){clearInterval(timer);timer=null;panel.querySelector('#track-time').textContent='TRACK COMPLETE · '+track.title;}};
+          update();timer=setInterval(update,100);
+        };
+      }
+      open.textContent='OPEN PRE-INCIDENT PROLOGUE · 5 CAPTION TRACKS';
+      open.onclick=()=>{panel.hidden=!panel.hidden;if(panel.hidden&&timer){clearInterval(timer);timer=null;}};
+      return true;
+    }
+    const watcher=setInterval(()=>{if(attach())clearInterval(watcher);},100);
+  })();
+  </script>
 </body>
 </html>
