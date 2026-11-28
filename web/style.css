@@ -1,1 +1,75 @@
-*{box-sizing:border-box}body{margin:0;background:#050a10;color:#d8f4f6;font:14px Inter,system-ui,sans-serif}#game{height:100vh;min-height:540px;display:grid;grid-template-columns:minmax(0,1fr) 320px;background:radial-gradient(ellipse at 35% 45%,#12202a,#05090e 75%)}#view{width:100%;height:100%;display:block;outline:none}.visor{position:absolute;inset:0 320px 0 0;pointer-events:none;border:1px solid #8ee6eb35;box-shadow:inset 0 0 100px #0bd8e30d}.visor header{display:flex;align-items:center;gap:20px;padding:20px 26px;text-shadow:0 2px 8px #000}.visor header b{letter-spacing:.22em;color:#bafcff}.visor header span,.readouts,#room,.scope label{font-size:10px;letter-spacing:.18em;color:#79c9d0}.visor header #vr{pointer-events:auto;margin-left:auto}.readouts{display:flex;justify-content:space-between;margin:0 28px;border-top:1px solid #78d9dc44;padding-top:12px}.reticle{position:absolute;left:50%;top:50%;width:20px;height:20px;border:1px solid #d4ffff90;border-radius:50%;transform:translate(-50%,-50%);opacity:.8}.reticle:before,.reticle:after{content:'';position:absolute;background:#d4ffff90}.reticle:before{width:1px;height:32px;left:9px;top:-7px}.reticle:after{height:1px;width:32px;top:9px;left:-7px}.hudbottom{position:absolute;bottom:58px;left:28px;right:28px;display:flex;align-items:end;justify-content:space-between;gap:25px}.hudbottom>div:first-child{max-width:48%;background:#0610169c;padding:14px;border-left:2px solid #68d8db}.hudbottom small{display:block;color:#76d6da;letter-spacing:.2em;font-size:10px;margin-bottom:7px}.hudbottom strong{font-size:15px}.hudbottom p{color:#c7d9dd;line-height:1.5;margin:7px 0 0}.scope{width:min(44%,440px);background:#071217d9;padding:10px;border:1px solid #64d4d755}.scope label{display:flex;justify-content:space-between;font-size:9px}.scope canvas{width:100%;height:62px;display:block;margin:6px 0}.scope button,#vr,#rail button{background:#12252c;color:#c9fbfd;border:1px solid #3d9da2;padding:9px 12px;letter-spacing:.1em;cursor:pointer;font-size:10px}.scope button{width:100%}#hint{position:absolute;bottom:20px;left:30px;color:#78aeb3;font-size:10px;letter-spacing:.14em}#rail{border-left:1px solid #244047;background:#091116;padding:25px 18px;overflow:auto;z-index:1}#rail h1{font-size:25px;letter-spacing:.13em;line-height:1.12;margin:0}#rail h1 em{font-style:normal;color:#65d8df;font-size:17px}#rail>p{font-size:9px;letter-spacing:.18em;color:#759ba1}#scene-list{display:grid;gap:6px;margin:20px 0}#scene-list button{text-align:left;line-height:1.35;letter-spacing:0;font-size:12px;padding:11px;background:#101b21;border-color:#24393e}#scene-list button.active{border-color:#74eced;background:#133139}#prologue{width:100%;margin:4px 0}#clipbox{margin-top:12px;padding:12px;background:#101c23;border:1px solid #345259}#clipbox p{line-height:1.4;min-height:40px}#log{line-height:1.5;padding:10px;background:#0d171c;border-left:2px solid #3b777d;color:#a9c8cb}#flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;transition:opacity .12s}#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;display:grid;place-items:center;color:#f2ffff;text-align:center;font-size:22px;letter-spacing:.18em}.ending small{display:block;margin-top:20px;color:#ff686c;font-size:12px}@media(max-width:850px){#game{grid-template-columns:1fr;grid-template-rows:minmax(430px,1fr) 260px;height:100vh}.visor{inset:0 0 260px}.hudbottom{bottom:48px}.scope{width:45%}#rail{border-left:0;border-top:1px solid #244047;padding:12px;display:grid;grid-template-columns:1fr 1fr;overflow:auto}#rail h1{font-size:19px}#scene-list{grid-column:1/-1;grid-template-columns:repeat(2,1fr);margin:8px 0}#scene-list button{padding:6px;font-size:10px}#rail>p,#log,#prologue,#clipbox{grid-column:1/-1}#rail>p{margin:0}}
+/* Mobile touch overlay + responsive visor HUD */
+#touch-controls{position:absolute;inset:0;z-index:20;pointer-events:none;touch-action:none;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touch-controls #look-pad{position:absolute;left:50%;right:0;top:16%;bottom:0;z-index:1;pointer-events:auto;touch-action:none}
+#touch-controls #move-pad{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:116px;height:116px;border:1px solid #9ae6e87a;border-radius:50%;background:#0611167a;box-shadow:inset 0 0 24px #1bc8d51a;z-index:3;pointer-events:auto;touch-action:none}
+#touch-controls #move-thumb{position:absolute;left:50%;top:50%;width:46px;height:46px;border:1px solid #aafaff;border-radius:50%;background:#43d7df55;box-shadow:0 0 16px #36d9df55;transform:translate(-50%,-50%);pointer-events:none}
+#touch-controls #touch-buttons{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;display:grid;grid-template-columns:repeat(2,minmax(68px,82px));gap:6px;pointer-events:none}
+#touch-controls #touch-buttons button{min-width:68px;min-height:46px;padding:5px 3px;border:1px solid #72dfe4;background:#10242ddd;color:#e2ffff;border-radius:10px;box-shadow:0 2px 9px #0009;font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.06em;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#touch-controls #touch-buttons button:active{background:#22616a;transform:scale(.96)}
+@media(pointer:fine){#touch-controls{display:none}}
+@media(pointer:coarse) and (max-width:700px) and (orientation:portrait){
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+ body #game{height:100dvh!important;min-height:0!important;grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) 170px!important;overflow:hidden}
+ #game #view{min-height:0!important}
+ #game .visor{inset:0 0 170px 0!important;overflow:hidden}
+ #game .visor header{gap:7px!important;padding:calc(env(safe-area-inset-top) + 7px) 10px 7px!important;font-size:10px}
+ #game .visor header b{font-size:11px!important;letter-spacing:.12em!important}
+ #game .visor header span{font-size:8px!important;letter-spacing:.08em!important}
+ #game .visor header #vr{font-size:8px!important;padding:6px!important}
+ #game .readouts{margin:0 9px!important;padding-top:6px!important;font-size:8px!important;letter-spacing:.08em!important}
+ #game .reticle{top:52%!important}
+ #game .hudbottom{top:70px!important;bottom:auto!important;left:8px!important;right:8px!important;display:grid!important;grid-template-columns:1fr!important;gap:4px!important;align-items:start!important}
+ #game .hudbottom>div:first-child{max-width:none!important;padding:6px 8px!important}
+ #game .hudbottom small{font-size:8px!important;margin-bottom:3px!important;letter-spacing:.12em!important}
+ #game .hudbottom strong{font-size:11px!important}
+ #game .hudbottom p{font-size:10px!important;line-height:1.25!important;margin:3px 0 0!important}
+ #game .scope{width:100%!important;padding:4px 6px!important}
+ #game .scope label{font-size:8px!important;letter-spacing:.08em!important}
+ #game .scope canvas{height:24px!important;margin:2px 0!important}
+ #game .scope button{padding:4px!important;font-size:8px!important}
+ #game #hint{display:none!important}
+ #game #rail{height:170px!important;max-height:170px!important;padding:5px 8px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:min-content!important;gap:3px!important;overflow:auto!important;border-left:0!important;border-top:1px solid #244047!important}
+ #game #rail h1{font-size:15px!important;line-height:1!important;letter-spacing:.08em!important}
+ #game #rail h1 em{font-size:11px!important}
+ #game #rail>p{font-size:8px!important;letter-spacing:.08em!important;margin:1px 0!important}
+ #game #scene-list{grid-column:1/-1!important;display:flex!important;overflow-x:auto!important;gap:4px!important;margin:2px 0!important;scrollbar-width:thin}
+ #game #scene-list button{flex:0 0 126px!important;min-height:30px!important;padding:4px!important;font-size:9px!important}
+ #game #prologue,#game #clipbox,#game #log{grid-column:1/-1!important;margin:1px 0!important;padding:4px 6px!important;font-size:9px!important}
+ #touch-controls #move-pad{width:108px;height:108px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #touch-controls #move-thumb{width:42px;height:42px}
+ #touch-controls #touch-buttons{grid-template-columns:repeat(2,minmax(62px,76px));gap:5px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #touch-controls #touch-buttons button{min-width:62px;min-height:43px;font-size:8px}
+}
+@media(pointer:coarse) and (max-width:900px) and (orientation:landscape){
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+ body #game{height:100dvh!important;min-height:0!important;grid-template-columns:minmax(0,1fr) 210px!important;grid-template-rows:1fr!important;overflow:hidden}
+ #game #view{min-height:0!important}
+ #game .visor{inset:0 210px 0 0!important;overflow:hidden}
+ #game .visor header{padding:calc(env(safe-area-inset-top) + 5px) 9px 5px!important;gap:8px!important}
+ #game .visor header b{font-size:10px!important}
+ #game .visor header span{font-size:8px!important}
+ #game .readouts{margin:0 9px!important;padding-top:5px!important;font-size:8px!important}
+ #game .reticle{top:51%!important}
+ #game .hudbottom{top:62px!important;bottom:auto!important;left:8px!important;right:8px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;align-items:start!important}
+ #game .hudbottom>div:first-child{max-width:none!important;padding:6px 8px!important}
+ #game .hudbottom small{font-size:8px!important;margin-bottom:3px!important}
+ #game .hudbottom strong{font-size:11px!important}
+ #game .hudbottom p{font-size:9px!important;line-height:1.2!important;margin:3px 0 0!important}
+ #game .scope{width:100%!important;padding:4px 6px!important}
+ #game .scope label{font-size:8px!important}
+ #game .scope canvas{height:26px!important;margin:2px 0!important}
+ #game .scope button{padding:4px!important;font-size:8px!important}
+ #game #hint{display:none!important}
+ #game #rail{height:100dvh!important;max-height:100dvh!important;padding:8px!important;display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:min-content!important;gap:4px!important;overflow:auto!important;border-top:0!important;border-left:1px solid #244047!important}
+ #game #rail h1{font-size:17px!important;line-height:1!important}
+ #game #rail h1 em{font-size:11px!important}
+ #game #rail>p{font-size:8px!important;margin:0!important}
+ #game #scene-list{display:grid!important;grid-template-columns:1fr!important;gap:3px!important;margin:3px 0!important}
+ #game #scene-list button{padding:5px!important;font-size:9px!important}
+ #game #prologue,#game #clipbox,#game #log{margin:2px 0!important;padding:5px!important;font-size:9px!important}
+ #touch-controls #move-pad{width:94px;height:94px;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}
+ #touch-controls #move-thumb{width:38px;height:38px}
+ #touch-controls #touch-buttons{grid-template-columns:repeat(2,minmax(60px,72px));gap:4px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #touch-controls #touch-buttons button{min-width:60px;min-height:40px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){#touch-controls #touch-buttons button{transition:none}}
